@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Period Flow Predictor v2</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>AI Period Flow Predictor (v2)</h1>
+    <p class="subtitle">Enter the last 3 cycle intensities (1=Light, 2=Medium, 3=Heavy)</p>
+
+    <form action="/predict" method="post" id="flowForm">
+      <label>Last cycle intensity (most recent):</label>
+      <input type="number" name="last1" min="1" max="3" value="2" required>
+
+      <label>Previous cycle intensity:</label>
+      <input type="number" name="last2" min="1" max="3" value="2" required>
+
+      <label>Third-last cycle intensity:</label>
+      <input type="number" name="last3" min="1" max="3" value="2" required>
+
+      <label>How many days is your period usually? (for per-day prediction)</label>
+      <input type="number" name="period_days" min="1" max="15" value="5" required>
+
+      <button type="submit">Predict Next Cycle</button>
+    </form>
+
+    <footer>
+      <small>This improved version uses the last 3 cycles to predict the next cycle and gives a day-by-day pattern.</small>
+    </footer>
+  </div>
+</body>
+</html>

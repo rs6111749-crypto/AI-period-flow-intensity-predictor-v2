@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>Prediction Result</h1>
+    <p class="subtitle">Predicted next cycle intensity: <strong>{{ prediction }}</strong></p>
+
+    <h3>Estimated per-day intensity for next period ({{ period_days }} days)</h3>
+    <ol>
+    {% for d in per_day %}
+      <li>{{ d }}</li>
+    {% endfor %}
+    </ol>
+
+    <a href="/" class="btn">Try again</a>
+  </div>
+</body>
+</html>
